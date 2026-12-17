@@ -1,0 +1,20 @@
+{
+  "name": "tingyu-studio",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "听屿 · 离线环境声与录音创作工作室",
+  "keywords": [
+    "ambient",
+    "web-audio",
+    "soundscape",
+    "recording",
+    "offline",
+    "webview2"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:browser": "node tests/browser/browser.test.mjs && node tests/browser/recording.test.mjs && node tests/browser/showcase.test.mjs"
+  }
+}

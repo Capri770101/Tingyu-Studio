@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122730">
+<title>听屿 · TINGYU STUDIO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183540'/%3E%3Ccircle cx='32' cy='26' r='13' fill='%23ffbc77'/%3E%3Cpath d='M7 39Q20 31 32 39T57 39M9 49Q20 41 32 49T55 49' stroke='%23fff5e5' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div id="land" aria-hidden="true">
+  <img alt="" id="coast" src="@coast@" class="active">
+  <img alt="" id="forest" src="@forest@">
+  <img alt="" id="dunes" src="@dunes@">
+  <canvas id="weather"></canvas><div class="shade"></div>
+</div>
+<div id="radio">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 21Q13 14 24 21T44 21M4 28Q13 21 24 28T44 28M9 35Q15 32 24 35T39 35"/>
+        <path d="M11 14a13.5 13.5 0 0 1 26 2M17 14a8.2 8.2 0 0 1 14 2"/>
+      </svg>
+      <span>听屿</span><b>TINGYU STUDIO</b>
+    </div>
+    <nav aria-label="电台功能">
+      <button class="flat" id="library" aria-haspopup="dialog" aria-label="作品架" title="作品架 (L)"><i data-icon="shelf"></i><span>作品架</span></button>
+      <button class="flat" id="timer" title="定时暂停" aria-label="定时暂停" aria-haspopup="dialog"><i data-icon="clock"></i><span>定时</span></button>
+      <button class="glass" id="save" title="导出声音或明信片" aria-label="导出声音或明信片" aria-haspopup="dialog"><i data-icon="download"></i><span>导出</span></button>
+      <button class="icon" id="focus" title="沉浸模式 (F)" aria-label="沉浸模式"><i data-icon="expand"></i></button>
+    </nav>
+  </header>
+  <main>
+    <div id="station">
+      <div class="caption"><span id="number">01</span><s></s><span id="english">SUNSET CAPE</span></div>
+      <h1 id="title" aria-live="polite">落日海岬</h1>
+      <p id="poem">海风翻过灯塔，晚霞落进潮汐。</p>
+      <p id="signed" hidden></p>
+      <div class="transport">
+        <button class="icon skip" id="prev" aria-label="上一频道" title="上一频道 (←)"><i data-icon="prev"></i></button>
+        <button class="primary" id="play" aria-label="播放" title="播放 (空格)"><i data-icon="play"></i></button>
+        <button class="icon skip" id="next" aria-label="下一频道" title="下一频道 (→)"><i data-icon="next"></i></button>
+        <canvas id="signal" width="232" height="70" aria-hidden="true"></canvas>
+        <time id="time" aria-label="播放时长">00:00</time>
+      </div>
+      <button class="prompt" id="prompt" aria-haspopup="dialog" aria-label="一句话调音"><i data-icon="magic"></i>一句话调音<span>海边，风轻一点</span><i data-icon="right"></i></button>
+    </div>
+  </main>
+  <section id="panel" aria-label="声景混音">
+    <div class="tools">
+      <div class="scenes" aria-label="选择频道"></div>
+      <div class="options">
+        <button id="clipButton" aria-label="导入录音" title="导入录音" aria-haspopup="dialog"><i data-icon="recording"></i><span>导入录音</span></button>
+        <button id="undo" hidden aria-label="撤销上次调音" title="撤销上次调音"><i data-icon="undo"></i><span>撤销</span></button>
+        <button id="shuffle" aria-label="随机调音" title="随机生成新旋律与混音"><i data-icon="shuffle"></i>随机调音</button>
+        <button id="reset" aria-label="重置" title="恢复当前频道的默认混音"><i data-icon="reset"></i>重置</button>
+        <button id="collect" class="glass" aria-label="保存作品" aria-haspopup="dialog" title="保存作品 (Ctrl+S)"><i data-icon="bookmark"></i><span>保存作品</span></button>
+      </div>
+    </div>
+    <div id="mixer"></div>
+  </section>
+  <div id="reply"><button id="explore" class="glass"><i data-icon="radio"></i>进入听屿电台</button></div>
+</div>
+<button class="glass" id="leave" hidden><i data-icon="contract"></i>退出沉浸</button>
+<div id="toast" role="status"></div>
+<dialog id="clipBox" aria-labelledby="clipTitle">
+  <div class="head"><h2 id="clipTitle">把录音放进风景里</h2><button class="icon close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <input id="clipFile" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac" hidden>
+  <div id="clipEmpty">
+    <button id="clipBrowse"><i data-icon="recording"></i><b>选择或拖入一段录音</b><small>WAV、MP3 等 · 最长 3 分钟 · 24 MB 以内</small></button>
+    <button id="clipDemo"><i data-icon="train"></i><span>试试「远处的列车」<small>听屿合成示例 · 22 秒</small></span><i data-icon="right"></i></button>
+    <p class="note">每次可加入一条录音，在本机选取 0.5 至 60 秒循环播放。原文件保持不变。</p>
+  </div>
+  <section id="clipEditor" hidden>
+    <div class="clipLine"><strong id="clipName"></strong><button id="clipReplace">换一段</button></div>
+    <div id="waveBox"><canvas id="clipWave" width="1040" height="236" aria-label="录音波形，拖动边线调整选区"></canvas><b id="clipCursor" hidden></b></div>
+    <div class="clipLine times"><span id="clipSpan"></span><span id="clipInfo"></span></div>
+    <label class="cut">起点<input type="range" aria-label="起点" id="clipStart" min="0" step="0.1" value="0"><output for="clipStart"></output></label>
+    <label class="cut">终点<input type="range" aria-label="终点" id="clipEnd" min="0" step="0.1" value="1"><output for="clipEnd"></output></label>
+    <label class="cut level">音量<input type="range" aria-label="录音音量" id="clipGain" min="0" max="100" step="1" value="55"><output for="clipGain"></output></label>
+    <div class="clipActions"><button id="clipPreview" class="secondary"><i data-icon="play"></i><span>试听混音</span></button><button class="go" id="clipApply">加入并播放</button></div>
+    <div class="clipLine"><p class="note">拖动波形选取 0.5 至 60 秒，保存时仅保留选段</p><button id="clipRemove">移除录音</button></div>
+  </section>
+  <p id="clipError" class="problem" role="status"></p>
+</dialog>
+<dialog id="timerBox" aria-labelledby="timerLabel">
+  <div class="head"><h2 id="timerLabel">定时暂停</h2><button class="icon close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p id="timerNote">选好时长后，电台会自动开始播放。</p>
+  <div class="periods"><button data-min="10">10 分钟</button><button data-min="25">25 分钟</button><button data-min="30">30 分钟</button><button data-min="60">60 分钟</button></div>
+  <form id="minutes"><label>自定义 <input id="mins" type="number" min="1" max="180" value="45" required> 分钟</label><button class="go">开始计时</button></form>
+  <button class="secondary" id="cancelTimer" hidden>取消定时</button>
+</dialog>
+<dialog id="saveBox" aria-labelledby="saveLabel">
+  <div class="head"><h2 id="saveLabel">带走这片风景</h2><button class="icon close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div id="switches"><button aria-pressed="true" id="toMusic"><i data-icon="melody"></i>音频</button><button aria-pressed="false" id="toCard"><i data-icon="mail"></i>声音明信片</button></div>
+  <div id="mini"><strong></strong><span></span><small></small></div>
+  <div id="forMusic"><p>用当前混音从曲首合成一段立体声 WAV，自动淡入淡出。</p>
+    <p id="clipNotice" hidden>WAV 会混入选中的录音。</p>
+    <div class="periods" id="lengths"><button data-sec="15" aria-pressed="true">15 秒</button><button data-sec="30" aria-pressed="false">30 秒</button><button data-sec="60" aria-pressed="false">60 秒</button></div>
+  </div>
+  <div id="forCard" hidden><label for="message">给收信人留一句话</label><input type="text" id="message" maxlength="42" autocomplete="off">
+    <label for="author">署名 <small>选填</small></label><input type="text" id="author" maxlength="20" autocomplete="off" placeholder="你的名字">
+    <label id="shareChoice" hidden><input type="checkbox" id="shareClip" autocomplete="off">附上选中的录音，允许收件人提取这段声音</label>
+    <p>保存为自带音乐的 HTML 文件。发给朋友，用电脑浏览器打开即可播放。</p></div>
+  <button id="download" class="go"><i data-icon="download"></i><span>下载 WAV</span></button>
+  <p id="error" role="alert"></p>
+</dialog>
+<dialog id="shelf" aria-labelledby="shelfTitle">
+  <div class="head"><h2 id="shelfTitle">作品架</h2><button class="icon close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div class="tabs"><button id="curated" aria-pressed="true">听屿精选</button><button id="mine" aria-pressed="false">我的作品 <span id="count"></span></button></div>
+  <label class="query"><i data-icon="search"></i><input id="query" type="search" placeholder="搜索作品名或风景" autocomplete="off" aria-label="搜索作品"></label>
+  <div id="works"></div>
+  <div id="emptyShelf" hidden><h3></h3><p></p><button id="startCreating" class="glass">保存当前声音</button></div>
+  <footer><p id="shelfStatus" role="status"></p>
+    <small id="backupNotice" hidden>备份包含录音选段，请妥善保管。</small>
+    <div class="footlinks"><button id="backup"><i data-icon="download"></i>备份作品</button><button id="restore"><i data-icon="upload"></i>导入作品</button><button id="guide"><i data-icon="info"></i>使用指南</button></div>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </footer>
+</dialog>
+<dialog id="collectBox" aria-labelledby="collectTitle">
+  <div class="head"><h2 id="collectTitle">保存作品</h2><button class="icon close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <form id="collectForm">
+    <div id="cover"><b></b><small></small></div>
+    <label for="workName">作品名</label><input type="text" id="workName" autocomplete="off" required maxlength="32">
+    <p class="note" id="workNote">存入本机的「作品架」，下次可以接着调。</p>
+    <p class="problem" id="workError" role="alert"></p>
+    <button class="go" id="confirmSave">存入作品架</button>
+  </form>
+</dialog>
+<dialog id="deleteBox" aria-labelledby="deleteTitle">
+  <div class="head"><h2 id="deleteTitle">删除作品</h2><button class="icon close" aria-label="取消"><i data-icon="close"></i></button></div>
+  <p id="deleteText"></p>
+  <div class="periods"><button class="close">取消</button><button id="remove">确认删除</button></div>
+</dialog>
+<dialog id="studio" aria-labelledby="studioTitle">
+  <div class="head"><h2 id="studioTitle">一句话调音</h2><button class="icon close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <form id="request">
+    <label for="words">现在想听见什么？</label>
+    <input type="text" id="words" placeholder="海边，风轻一点，下点小雨" autocomplete="off" maxlength="100" autofocus required>
+    <div class="choices">
+      <button type="button" id="clipCommand" hidden>只听录音和雨声，录音调到 40%</button>
+      <button type="button">森林，小雨，适合专注</button>
+      <button type="button">沙丘，风小一点，适合睡前</button>
+      <button type="button">海边，只听海浪</button>
+      <button type="button">关掉旋律，雨再大一点</button>
+    </div>
+    <p class="note">用本地关键词调节风景、风雨、水声、旋律、节奏和已导入的录音。可以接着调，也可以撤销。</p>
+    <p class="problem" id="requestError" role="alert"></p>
+    <button class="go" id="apply"><i data-icon="play"></i>调好并播放</button>
+  </form>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <div class="head"><h2 id="aboutTitle">使用指南</h2><button class="icon close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div class="logo"><span>听屿</span><b>TINGYU STUDIO　2.1</b></div>
+  <p>先播放一片风景，拖动滑杆改变声音比例。点声部名称可以静音，再点一次恢复。用「一句话调音」或「听屿精选」找灵感。</p>
+  <p>用「导入录音」挑选本机文件，或试听列车示例。拖动波形两端选取 0.5 至 60 秒，再点「加入并播放」。选段单独循环，切台时会保留。作品架和备份会保存选段，明信片需要主动勾选才会携带录音。</p>
+  <p>「保存作品」会记住风景、旋律和各声部的比例。总音量跟随设备上的当前设置。备份文件可以合并导入，重复作品自动跳过。</p>
+  <p>「导出」可以生成一段 WAV 或写一张带声音的明信片。喜欢朋友寄来的声音，可以打开明信片，进入电台后点「保存配方」下载配方，再导入作品架。</p>
+  <p id="trayInfo" hidden>最小化后在系统托盘继续播放。右键听屿图标可以换台或暂停，双击回到工作室。关闭窗口会退出。</p>
+  <small>空格 播放 / 暂停　 ·　← → 换台　 ·　F 沉浸<br>L 作品架　 ·　Ctrl + S 保存作品　 ·　Esc 返回</small>
+</dialog>
+<script id="payload" type="application/json">null</script>
+<script>
+'use strict';
+/*SCRIPTS*/
+</script>
+</body>
+</html>

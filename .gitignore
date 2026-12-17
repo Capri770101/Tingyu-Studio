@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+/checks/
+/dist/
+/coverage/
+/playwright-report/
+/test-results/
+/desktop/bin/
+/desktop/obj/
+*.exe
+*.wav
+*.zip

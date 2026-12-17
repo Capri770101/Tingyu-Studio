@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9f6ed">
+  <meta name="description" content="试听落日海岬、雾隐松林与月光沙丘。在听屿工作室里，用自己的录音混出风景，寄一张能播放的声音明信片。">
+  <title>听屿 · 把录音放进风景里</title>
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="stylesheet" href="showcase.css">
+  <script src="media/peaks.js" defer></script>
+  <script src="showcase.js" defer></script>
+</head>
+<body data-scene="coast">
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 48 42">
+      <path d="M4 21Q13 14 24 21T44 21M4 28Q13 21 24 28T44 28M9 35Q15 32 24 35T39 35M11 14a13.5 13.5 0 0 1 26 2M17 14a8.2 8.2 0 0 1 14 2"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-7v10m4-15v20m4-16v12m4-10v8m4-6v4"/></symbol>
+  </svg>
+  <header class="wrap" id="top">
+    <a href="#top" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg>听屿<span>TINGYU STUDIO</span></a>
+    <nav aria-label="页面导航">
+      <a href="#listen">试听风景</a>
+      <a href="#story">创作示例</a>
+      <a href="#start">使用方式</a>
+      <a class="action" href="../index.html">进入工作室 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap" id="listen" aria-labelledby="slogan">
+      <div class="hero">
+        <div class="intro">
+          <div class="eyebrow"><i></i> 离线环境声工作室 <span>V 2.1</span></div>
+          <h1 id="slogan">把录音放进<br>风景里<em>。</em></h1>
+          <p>把一班列车藏进松林的小雨，把一句晚安交给潮汐。<br class="wide">用自己的声音，做一张可以听的明信片。</p>
+        </div>
+        <div class="album" aria-hidden="true">
+          <div class="disc">
+            <div class="label"><span>TINGYU</span><svg><use href="#mark"/></svg></div>
+          </div>
+          <div class="cover">
+            <img id="art" src="../assets/coast.webp" alt="">
+            <div class="edition"><svg><use href="#mark"/></svg><span>TINGYU &nbsp; / &nbsp; VOL. <b id="number">01</b></span></div>
+            <div class="caption"><b id="name">落日海岬</b><i id="english" lang="en">Sunset Cape</i></div>
+            
+          </div>
+        </div>
+        <div class="player">
+          <audio id="audio" preload="metadata" src="media/coast.mp3"></audio>
+          <button id="toggle" aria-label="试听落日海岬">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="play" d="M6 4.6Q6 2.6 7.9 3.6L20 11Q21.5 12 20 13L7.9 20.4Q6 21.4 6 19.4Z"/>
+              <path class="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z"/>
+            </svg>
+          </button>
+          <div class="timeline">
+            <div class="meta">
+              <strong id="song" aria-live="polite">试听 · 落日海岬</strong>
+              <span><time id="elapsed">00:00</time> / 00:30</span>
+            </div>
+            <div class="waveform">
+              <svg id="bars" viewBox="0 0 420 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <input type="range" id="seek" min="0" max="30" step="0.1" value="0" aria-label="试听进度">
+            </div>
+          </div>
+          <p id="warning" role="alert"></p>
+        </div>
+      </div>
+      <div class="choices" role="group" aria-label="切换试听风景">
+        <button data-track="coast" data-title="Sunset Cape" aria-pressed="true">
+          <img src="../assets/coast.webp" alt="">
+          <span><b>落日海岬</b><small>潮汐 · 海风 · 旋律</small></span>
+          <svg aria-hidden="true"><use href="#wave"/></svg>
+        </button>
+        <button data-track="forest" data-title="Pine Hollow" aria-pressed="false">
+          <img src="../assets/forest.webp" alt="">
+          <span><b>雾隐松林</b><small>细雨 · 溪流 · 远处的列车</small></span>
+          <svg aria-hidden="true"><use href="#wave"/></svg>
+        </button>
+        <button data-track="dunes" data-title="Lunar Dunes" aria-pressed="false">
+          <img src="../assets/dunes.webp" alt="">
+          <span><b>月光沙丘</b><small>沙浪 · 夜风 · 钟音</small></span>
+          <svg aria-hidden="true"><use href="#wave"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <div class="eyebrow"><i></i>创作示例</div>
+        <h2 id="story-title">给朋友寄一场松林小雨</h2>
+        <div class="walkthrough">
+          <div class="steps" role="group" aria-label="查看创作步骤">
+            <button data-shot="editor" aria-pressed="true" aria-controls="shot" data-alt="波形编辑器中选中的列车声片段">
+              <span>01</span><strong>剪一段列车经过的声音</strong>
+              <span>在「导入录音」里选「远处的列车」，拖动波形两端，留下从远处驶来到渐渐消失的那几秒。</span>
+            </button>
+            <button data-shot="forest-train" aria-pressed="false" aria-controls="shot" data-alt="雾隐松林中同时调节溪流、松风、细雨与录音">
+              <span>02</span><strong>让雨落在车窗外</strong>
+              <span>点「加入并播放」，在「一句话调音」里输入“松林，溪流调到 26%，小雨，风声 16%，关掉旋律”。</span>
+            </button>
+            <button data-shot="forest-card" aria-pressed="false" aria-controls="shot" data-alt="收件人看到的松林、留言与播放按钮">
+              <span>03</span><strong>写下想说的话</strong>
+              <span>打开「导出 → 声音明信片」，写上留言，勾选附上录音。把导出的网页发给朋友，对方用桌面浏览器打开就能听。</span>
+            </button>
+          </div>
+          <button class="preview" aria-label="放大查看工作室截图" aria-haspopup="dialog">
+            <img id="shot" src="../docs/editor.jpg" alt="波形编辑器中选中的列车声片段" width="1440" height="900">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </button>
+        </div>
+        <p class="privacy">录音只在本机处理。明信片默认不含录音，勾选后，收件人可以单独提取选段。</p>
+      </div>
+    </section>
+    <section class="wrap access" id="start" aria-labelledby="start-title">
+      <div>
+        <div class="eyebrow"><i></i>开始使用</div>
+        <h2 id="start-title">开始做你的声音作品</h2>
+        <a class="action" href="../index.html">进入工作室 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="download" href="../index.html" download="听屿工作室.html">保存单文件版</a>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>电脑上怎么用？</summary>
+          <p>用桌面浏览器直接进入工作室，也可以把单文件版保存到电脑，断网后照常使用。Windows 便携包解压后双击「听屿.exe」，最小化到托盘也能听。</p>
+        </details>
+        <details>
+          <summary>没有自己的录音也能做作品吗？</summary>
+          <p>可以。从作品架的六份精选里挑一个起点，分别调整水声、风声、细雨和旋律。保存到本机，或导出 15、30、60 秒的立体声 WAV。</p>
+        </details>
+        <details>
+          <summary>换设备如何带走作品？</summary>
+          <p>用「作品架 → 备份作品」导出 JSON，在另一台设备的工作室里选择「导入作品」。浏览器和桌面版的作品架相互独立。备份包含选中的录音，请妥善保管。</p>
+        </details>
+        <details>
+          <summary>这些声音是怎么生成的？</summary>
+          <p>工作室用 Web Audio 实时合成风、水、雨和旋律。列车由程序模拟轮轴撞击与远近变化。这里的三段试听取自工作室导出的混音，每段 30 秒。</p>
+          <p>保存单文件版后，可用文本编辑器查看其中的脚本与样式。完整源码包里的 src/audio、src/core 和 src/ui 分别负责声音、数据与交互。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>听屿<span>TINGYU STUDIO</span></a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+  <dialog id="zoom" aria-label="工作室截图">
+    <button aria-label="关闭大图" autofocus>×</button>
+    <img alt="">
+  </dialog>
+</body>
+</html>
